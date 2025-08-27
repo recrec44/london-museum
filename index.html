@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London Museum Directory - Discover the Best Museums in London</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-landmark"></i>
+                    <span>London Museums</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#museums">Museums</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="favorites-nav">
+                        <button onclick="showFavorites()" class="favorites-btn" title="Show my favorite museums">
+                            <i class="fas fa-heart"></i>
+                            <span>Favorites</span>
+                            <span id="favoritesCount" class="favorites-count">0</span>
+                        </button>
+                    </li>
+                    <li class="theme-toggle-nav">
+                        <button id="themeToggle" class="theme-toggle-btn" title="Toggle dark/light mode">
+                            <i class="fas fa-moon"></i>
+                            <span>Dark Mode</span>
+                        </button>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Discover London's Cultural Treasures</h1>
+                <p>Explore the world's most fascinating museums, galleries, and cultural institutions in the heart of London</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('museums')">Explore Museums</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('about')">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-placeholder">
+                    <i class="fas fa-museum"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="museums" class="museums-section">
+            <div class="container">
+                <h2>Featured Museums</h2>
+                <!-- Progress Dashboard -->
+                <div class="progress-dashboard">
+                    <div class="progress-card">
+                        <div class="progress-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="progress-info">
+                            <h4>Museum Explorer</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="explorerProgress"></div>
+                            </div>
+                            <p><span id="visitedCount">0</span> / 42 museums visited</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-card">
+                        <div class="progress-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="progress-info">
+                            <h4>Favorites Collector</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="favoritesProgress"></div>
+                            </div>
+                            <p><span id="favoritesProgressCount">0</span> / 10 favorites</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-card">
+                        <div class="progress-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="progress-info">
+                            <h4>Achievement Points</h4>
+                            <div class="points-display">
+                                <span id="totalPoints">0</span> pts
+                            </div>
+                            <p>Level <span id="userLevel">1</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search museums..." class="search-input">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- Advanced Sorting Controls -->
+                <div class="sorting-container">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="name">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="rating">Rating (Highest First)</option>
+                        <option value="rating-low">Rating (Lowest First)</option>
+                        <option value="price">Price (Free First)</option>
+                        <option value="price-high">Price (Expensive First)</option>
+                        <option value="distance">Distance from Central London</option>
+                    </select>
+                </div>
+                
+                <!-- Advanced Filters Toggle -->
+                <div class="advanced-filters-toggle">
+                    <button id="toggleAdvancedFilters" class="toggle-btn">
+                        <i class="fas fa-filter"></i>
+                        <span>Show Advanced Filters</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                
+                <!-- Advanced Filters -->
+                <div class="advanced-filters" id="advancedFilters" style="display: none;">
+                    <h3>Advanced Filters</h3>
+                    <div class="filter-row">
+                        <!-- Price Range -->
+                        <div class="filter-group">
+                            <label>Price Range:</label>
+                            <div class="price-filters">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="free" class="price-filter">
+                                    <span>Free</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="low" class="price-filter">
+                                    <span>£1-10</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="medium" class="price-filter">
+                                    <span>£11-20</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="high" class="price-filter">
+                                    <span>£20+</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating Filter -->
+                        <div class="filter-group">
+                            <label>Minimum Rating:</label>
+                            <div class="rating-filters">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="4" class="rating-filter">
+                                    <span>4+ ⭐</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="3" class="rating-filter">
+                                    <span>3+ ⭐</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="2" class="rating-filter">
+                                    <span>2+ ⭐</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-row">
+                        <!-- Opening Times -->
+                        <div class="filter-group">
+                            <label>Opening Times:</label>
+                            <div class="time-filters">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="today" class="time-filter">
+                                    <span>Open Today</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="weekend" class="time-filter">
+                                    <span>Weekend Hours</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="evening" class="time-filter">
+                                    <span>Evening Hours</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Accessibility -->
+                        <div class="filter-group">
+                            <label>Accessibility:</label>
+                            <div class="accessibility-filters">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="wheelchair" class="accessibility-filter">
+                                    <span>♿ Wheelchair Access</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="family" class="family-filter">
+                                    <span>👨‍👩‍👧‍👦 Family Friendly</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Filter Actions -->
+                    <div class="filter-actions">
+                        <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                        <button id="clearFilters" class="btn btn-secondary">Clear All</button>
+                        <span id="activeFiltersCount" class="active-filters-count">0 filters active</span>
+                    </div>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="art">Art</button>
+                    <button class="filter-btn" data-filter="history">History</button>
+                    <button class="filter-btn" data-filter="science">Science</button>
+                    <button class="filter-btn" data-filter="natural">Natural History</button>
+                    <button class="filter-btn favorites-filter" onclick="showFavorites()">
+                        <i class="fas fa-heart"></i> My Favorites
+                    </button>
+                    <button class="filter-btn show-all-btn" onclick="showAllMuseums()" style="display: none;">
+                        <i class="fas fa-list"></i> Show All
+                    </button>
+                </div>
+                <div class="museums-grid" id="museumsGrid">
+                    <!-- Museums will be populated by JavaScript -->
+                </div>
+                
+                <!-- Museum count display -->
+                <div class="museum-count" id="museumCount">
+                    Showing 1-10 of 42 museums
+                </div>
+                
+                <!-- Pagination controls -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2>About London's Museum Scene</h2>
+                    <p>London is home to some of the world's most prestigious and diverse museums, offering visitors unparalleled access to art, history, science, and culture. From the iconic British Museum to cutting-edge contemporary galleries, there's something for every interest and age group.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>200+</h3>
+                            <p>Museums & Galleries</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Free Entry Venues</p>
+                        </div>
+                        <div class="stat">
+                            <h3>Millions</h3>
+                            <p>Annual Visitors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Get in Touch</h2>
+                <p>Have questions about London museums? Want to suggest a museum or report an issue?</p>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>London Museum Directory</h3>
+                    <p>Your guide to the best museums and cultural experiences in London.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#museums">Museums</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 London Museum Directory. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

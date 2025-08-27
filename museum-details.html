@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum Details - London Museum Directory</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .museum-hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .museum-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: var(--hero-bg-image, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .museum-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .museum-hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Interior Image Section */
+        .interior-image-section {
+            padding: 2rem 0;
+            background: #f8f9fa;
+        }
+        
+        .interior-image-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .interior-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .interior-image:hover {
+            transform: scale(1.02);
+            cursor: pointer;
+        }
+        
+        /* Image Modal Styles */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+        
+        .image-modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+        }
+        
+        .image-modal img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .image-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .image-modal-close:hover {
+            color: #667eea;
+            transform: scale(1.1);
+        }
+        
+        .image-modal-caption {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        .interior-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+        
+        .interior-overlay h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .interior-overlay p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .museum-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-weight: bold;
+        }
+        
+        .museum-hero .category {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+        
+        .museum-hero .rating {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+        
+        .museum-hero .rating i {
+            color: #ffd700;
+            margin: 0 0.2rem;
+        }
+        
+        .museum-details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+        
+        .museum-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .museum-main {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+        
+        .museum-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .info-item i {
+            color: #667eea;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .price-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .price-item .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .price-item .label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .back-button i {
+            margin-right: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .museum-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .museum-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .interior-image {
+                height: 300px;
+            }
+            
+            .interior-overlay {
+                padding: 1.5rem 1rem 1rem;
+            }
+            
+            .interior-overlay h3 {
+                font-size: 1.3rem;
+            }
+            
+            .interior-overlay p {
+                font-size: 0.9rem;
+            }
+            
+            .image-modal-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .image-modal-close {
+                top: 15px;
+                right: 20px;
+                font-size: 35px;
+            }
+            
+            .image-modal-caption {
+                font-size: 1rem;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i> Back to Museums
+    </button>
+    
+    <section class="museum-hero-section">
+        <div class="museum-hero-content">
+            <h1 id="museumName">Loading...</h1>
+            <div class="category" id="museumCategory">Loading...</div>
+            <div class="rating" id="museumRating">Loading...</div>
+        </div>
+    </section>
+    
+    <!-- Interior Image Section -->
+    <div class="interior-image-section">
+        <div class="interior-image-container">
+            <img id="interiorImage" src="" alt="Museum Interior" class="interior-image" onclick="openImageModal(this.src, 'Museum Interior')">
+            <div class="interior-overlay">
+                <h3>Experience the Museum</h3>
+                <p>Discover the amazing exhibits and architecture inside</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+        <div class="image-modal-content">
+            <img id="modalImage" src="" alt="Full Size Image">
+            <div class="image-modal-caption" id="modalCaption"></div>
+        </div>
+    </div>
+    
+    <div class="museum-details-container">
+        <div class="museum-grid">
+            <div class="museum-main">
+                <div class="info-section">
+                    <h3><i class="fas fa-info-circle"></i> About</h3>
+                    <p id="museumDescription">Loading...</p>
+                </div>
+                
+
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Current Exhibitions</h3>
+                    <p id="museumExhibitions">Loading...</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-star"></i> Permanent Highlights</h3>
+                    <p id="museumHighlights">Loading...</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-users"></i> Visitor Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Duration:</strong> <span id="visitDuration">Loading...</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span><strong>Peak Times:</strong> <span id="peakTimes">Loading...</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <span><strong>Annual Visitors:</strong> <span id="annualVisitors">Loading...</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="#" id="websiteLink" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Visit Website
+                    </a>
+                    <button class="btn btn-secondary" id="markVisitedBtn">
+                        <i class="fas fa-check"></i> Mark as Visited
+                    </button>
+                </div>
+            </div>
+            
+            <div class="museum-sidebar">
+                <div class="info-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="museumAddress">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-subway"></i>
+                            <span><strong>Nearest Tube:</strong> <span id="nearestTube">Loading...</span></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-parking"></i>
+                            <span><strong>Parking:</strong> <span id="parkingInfo">Loading...</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-clock"></i> Opening Hours</h3>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="openingHours">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-times-circle"></i>
+                        <span><strong>Closed:</strong> <span id="closedDays">Loading...</span></span>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-ticket-alt"></i> Pricing</h3>
+                    <div class="pricing-grid" id="pricingGrid">
+                        <!-- Pricing will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-wheelchair"></i> Accessibility</h3>
+                    <div class="info-grid" id="accessibilityGrid">
+                        <!-- Accessibility features will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-utensils"></i> Facilities</h3>
+                    <div class="info-grid" id="facilitiesGrid">
+                        <!-- Facilities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Get museum name from URL parameter
+        function getMuseumFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('museum');
+        }
+        
+        // Load museum details
+        function loadMuseumDetails() {
+            console.log('loadMuseumDetails called');
+            const museumName = getMuseumFromURL();
+            console.log('Museum name from URL:', museumName);
+            
+            if (!museumName) {
+                alert('No museum specified');
+                return;
+            }
+            
+            // Find museum in the data (use enhancedMuseums if available)
+            const dataSource = typeof enhancedMuseums !== 'undefined' ? enhancedMuseums : museums;
+            console.log('Using data source:', typeof enhancedMuseums !== 'undefined' ? 'enhancedMuseums' : 'museums');
+            console.log('Data source length:', dataSource ? dataSource.length : 'undefined');
+            
+            const museum = dataSource.find(m => m.name === museumName);
+            console.log('Found museum:', museum);
+            
+            if (!museum) {
+                alert('Museum not found');
+                return;
+            }
+            
+            // Populate the page with museum data
+            console.log('Populating museum data:', museum);
+            
+            document.getElementById('museumName').textContent = museum.name;
+            document.getElementById('museumCategory').textContent = museum.category;
+            
+            // Create star rating display
+            const ratingElement = document.getElementById('museumRating');
+            console.log('Museum rating:', museum.rating);
+            if (museum.rating) {
+                const stars = '★'.repeat(Math.floor(museum.rating)) + '☆'.repeat(5 - Math.floor(museum.rating));
+                ratingElement.innerHTML = `<i class="fas fa-star"></i> ${museum.rating}/5 ${stars}`;
+            } else {
+                ratingElement.innerHTML = '<i class="fas fa-star"></i> Rating not available';
+            }
+            
+            document.getElementById('museumDescription').textContent = museum.fullDescription || museum.description;
+            document.getElementById('museumAddress').textContent = museum.location;
+            document.getElementById('nearestTube').textContent = museum.nearestTube || 'Not specified';
+            document.getElementById('parkingInfo').textContent = museum.parking || 'Not specified';
+            document.getElementById('openingHours').textContent = museum.openingHours;
+            document.getElementById('closedDays').textContent = museum.closedDays || 'Not specified';
+            document.getElementById('visitDuration').textContent = museum.visitDuration || 'Not specified';
+            document.getElementById('peakTimes').textContent = museum.peakTimes || 'Not specified';
+            document.getElementById('annualVisitors').textContent = museum.annualVisitors || 'Not specified';
+            document.getElementById('museumExhibitions').textContent = museum.currentExhibitions || 'No current exhibitions listed';
+            document.getElementById('museumHighlights').textContent = museum.permanentHighlights || 'No permanent highlights listed';
+            
+            // Set website link
+            const websiteLink = document.getElementById('websiteLink');
+            websiteLink.href = museum.website;
+            
+            // Load pricing
+            loadPricing(museum);
+            
+            // Load accessibility features
+            loadAccessibility(museum);
+            
+            // Load facilities
+            loadFacilities(museum);
+            
+            // Update page title
+            document.title = `${museum.name} - London Museum Directory`;
+            
+            // Set hero background image
+            setHeroBackground(museum.image);
+            
+            // Load interior image
+            loadInteriorImage(museum);
+        }
+        
+
+        
+        function loadPricing(museum) {
+            const pricingGrid = document.getElementById('pricingGrid');
+            pricingGrid.innerHTML = '';
+            
+            if (museum.price && museum.price !== 'Free') {
+                const priceItem = document.createElement('div');
+                priceItem.className = 'price-item';
+                priceItem.innerHTML = `
+                    <div class="price">${museum.price}</div>
+                    <div class="label">General Admission</div>
+                `;
+                pricingGrid.appendChild(priceItem);
+            }
+            
+            if (museum.childPrice) {
+                const priceItem = document.createElement('div');
+                priceItem.className = 'price-item';
+                priceItem.innerHTML = `
+                    <div class="price">${museum.childPrice}</div>
+                    <div class="label">Child</div>
+                `;
+                pricingGrid.appendChild(priceItem);
+            }
+            
+            if (museum.seniorPrice) {
+                const priceItem = document.createElement('div');
+                priceItem.className = 'price-item';
+                priceItem.innerHTML = `
+                    <div class="price">${museum.seniorPrice}</div>
+                    <div class="label">Senior/Student</div>
+                `;
+                pricingGrid.appendChild(priceItem);
+            }
+            
+            if (museum.familyPrice) {
+                const priceItem = document.createElement('div');
+                priceItem.className = 'price-item';
+                priceItem.innerHTML = `
+                    <div class="price">${museum.familyPrice}</div>
+                    <div class="label">Family Ticket</div>
+                `;
+                pricingGrid.appendChild(priceItem);
+            }
+        }
+        
+        function loadAccessibility(museum) {
+            const accessibilityGrid = document.getElementById('accessibilityGrid');
+            accessibilityGrid.innerHTML = '';
+            
+            if (museum.wheelchairAccess) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = '<i class="fas fa-wheelchair"></i><span>Wheelchair Access</span>';
+                accessibilityGrid.appendChild(item);
+            }
+            
+            if (museum.hearingLoop) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = '<i class="fas fa-deaf"></i><span>Hearing Loop</span>';
+                accessibilityGrid.appendChild(item);
+            }
+            
+            if (museum.toilets) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = '<i class="fas fa-restroom"></i><span>Accessible Toilets</span>';
+                accessibilityGrid.appendChild(item);
+            }
+        }
+        
+        function loadFacilities(museum) {
+            const facilitiesGrid = document.getElementById('facilitiesGrid');
+            facilitiesGrid.innerHTML = '';
+            
+            if (museum.cafe) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = '<i class="fas fa-coffee"></i><span>Café</span>';
+                facilitiesGrid.appendChild(item);
+            }
+            
+            if (museum.giftShop) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = '<i class="fas fa-shopping-bag"></i><span>Gift Shop</span>';
+                facilitiesGrid.appendChild(item);
+            }
+            
+            if (museum.outdoorSpace) {
+                const item = document.createElement('div');
+                item.className = 'info-item';
+                item.innerHTML = '<i class="fas fa-tree"></i><span>Outdoor Space</span>';
+                facilitiesGrid.appendChild(item);
+            }
+        }
+        
+        function setHeroBackground(imageUrl) {
+            const heroSection = document.querySelector('.museum-hero-section');
+            if (heroSection && imageUrl) {
+                heroSection.style.setProperty('--hero-bg-image', `url(${imageUrl})`);
+            }
+        }
+        
+        function loadInteriorImage(museum) {
+            const interiorImage = document.getElementById('interiorImage');
+            if (interiorImage) {
+                // Use the actual interior image URLs provided
+                const interiorImageUrls = {
+                    'British Museum': 'https://c8.alamy.com/comp/MERA0H/london-england-british-museum-the-great-court-interior-with-the-reading-room-at-its-centre-the-queen-elizabeth-ii-great-court-designed-by-fo-MERA0H.jpg',
+                    '2 Willow Road': 'https://nt.global.ssl.fastly.net/binaries/content/gallery/website/national/regions/london/places/2-willow-road/library/visitors-inside-2-willow-road-1182452.jpg',
+                    'Natural History Museum': 'https://darcawards.com/wp-content/uploads/2019/05/DHA_HintzeHall_1.jpg',
+                    'Science Museum': 'https://soulofamerica.com/soagalleries/london/museums/Lon-Science_Museum_hall_VL.jpg',
+                    'Victoria and Albert Museum': 'https://c8.alamy.com/comp/FJY521/medieval-and-renaissance-gallery-victoria-and-albert-museum-south-FJY521.jpg',
+                    'Tate Modern': 'https://imgs.search.brave.com/q6N15A8uyzWm4LqDrbBuq7wftverNN-Rj3n_EgAdO5g/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNjY0/NTcwMzIzL3Bob3Rv/L3RhdGUtbW9kZXJu/LWludGVyaW9yLWxv/bmRvbi5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9azUzQ0tr/cXhLSTU0cFhJdEVQ/WTM0RTM3cXhnYkZK/T0x6WDF4REtKcF9S/Zz0',
+                    'Tate Britain': 'https://imgs.search.brave.com/NeNqTl5tvujwDP9hEkte34pLkkbuQOwyJXvN7GCgFCE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTI4/MDk3NDE0L3Bob3Rv/L2R1dmVlbi1nYWxs/ZXJpZXMtdGF0ZS1i/cml0YWluLWxvbmRv/bi11bml0ZWQta2lu/Z2RvbS5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9TGRJMlFF/TWc1Q1piM0dYR25l/aXNyLWhJT2l3V2lO/YjdwdE1EVWNKcjV4/ST0',
+                    'National Gallery': 'https://imgs.search.brave.com/UM05vKR0cOzPTYtqvOTAaZBM5UMJITUkfyB4VfFT0GA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9uZXdz/LmFydG5ldC5jb20v/YXBwL25ld3MtdXBs/b2FkLzIwMjUvMDUv/UDc4MTBfMDAzLUE1/LXByLTEwMjR4Njgz/LmpwZw',
+                    'Design Museum': 'https://imgs.search.brave.com/K9tKDM0Vm2gKKY26AOhcMgdSCN_ox-5thCdGtJgpm7c/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuYWRzdHRjLmNv/bS9tZWRpYS9pbWFn/ZXMvNTgyZi80NWE1/L2U1OGUvY2VmOC83/YjAwLzAyMmQvbWVk/aXVtX2pwZy9waG90/by1CT0VHTFlfR1JB/WklBLTIwMTYtSk9I/Tl9QQVdTT04tT01B/LWRlc2lnbl9tdXNl/dW0tbG9uZG9uLUxv/d19SZXMtQS0zMy5q/cGc_MTQ3OTQ5MzAy/Mw',
+                    'Horniman Museum and Gardens': 'https://imgs.search.brave.com/u-17OxD0_nVpw2CVqeEGku8kz9iR8MuPYxu7tZmxQXo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oZXJp/dGFnZXRvdXJpc3Qu/Y28udWsvd3AtY29u/dGVudC91cGxvYWRz/LzIwMjEvMDUvNjk4/MTc0NDhfMTMzMzE5/MzAyMDE5NTkxMV83/MjcwMDkwNjY5NDky/Nzk3NDRfbi5qcGc_/dz03NTA',
+                    'London Transport Museum': 'https://aws-tiqets-cdn.imgix.net/images/content/b272b12e54d3423782c3155c7c960eec.jpeg?auto=format%2Ccompress&fit=clip&h=797.5999755859375&ixlib=python-3.2.1&q=30&w=null&s=60503c21d73675a1c628295f6a7a0ab1&dpr=2',
+                    'Museum of London': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Expanding_City_gallery_at_the_Museum_of_London.jpg/1024px-Expanding_City_gallery_at_the_Museum_of_London.jpg',
+                    'National Maritime Museum': 'https://static.dnls.nl/uploads/5/99069/6JUYRyo0cu0/royal-museums-greenwich01-1-_1620_1.jpg',
+                    'Sir John Soane\'s Museum': 'https://media.timeout.com/images/106193268/1920/1080/image.webp',
+                    'Wallace Collection': 'https://imgs.search.brave.com/pnqn_zRGKVHdCEHr0ATGJBbXsdTODx24wSEvkMQic4c/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9saXR0/bGVvbGR3b3JsZC5j/b20vd3AtY29udGVu/dC91cGxvYWRzLzIw/MjMvMDIvc2l4dGVl/bnRoLWNlbnR1cnkt/Z2FsbGVyeS10aGUt/d2FsbGFjZS1jb2xs/ZWN0aW9uLmpwZw',
+                    'Wellcome Collection': 'https://imgs.search.brave.com/yCe8F1mzSq_EhYVPdtk7LOC5FC1Y-G8WKjNKEGCBPoA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucHJpc21pYy5p/by93ZWxsY29tZWNv/bGxlY3Rpb24vMmQ0/YWE5MmItY2U1Ni00/NjQ3LWJkZDQtM2Vh/MzE1ZTM3NThmX2Mw/MTEyMTE3LmpwZz93/PTEzMzgmYXV0bz1j/b21wcmVzcyxmb3Jt/YXQmcmVjdD0mcT0x/MDA',
+                    'National Portrait Gallery': 'https://www.coventgarden.com/wp-content/uploads/2017/02/National-Portrait-Gallery-Covent-Garden.jpg',
+                    'The Postal Museum': 'https://imgs.search.brave.com/VkOhoC1rT8f71yjhvOCzSAL2KxIMake6fignuvmJH-8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YXNo/aW5ndG9uLm9yZy9z/aXRlcy9kZWZhdWx0/L2ZpbGVzLzIwMjIt/MTEvY29yYW9ha3Mt/SW5zdGFncmFtLTE3/NDQtaWctMTc5MzEw/MTk3MDYzODk5Mzgt/Y3VzdG9tLmpwZw',
+                    'The Cartoon Museum': 'https://imgs.search.brave.com/y5H8MGX9QOyN9cbckIxkN5ktbc97cnHhQKyFq02oybs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZS53bXNtLmNvLzY3/M2NiOTM2OTU1YWEv/Y2FydG9vbi1tdXNl/dW0tbG9uZG9uLndl/YnA_cXVhbGl0eT04/MCZ3aWR0aD04MDAm/aGVpZ2h0PTYwMCZh/c3BlY3RfcmF0aW89/ODAwOjYwMA',
+                    'Grant Museum of Zoology': 'https://imgs.search.brave.com/vlNpi3DqCgcEXgEfraa_Qg0zrtrpakNAi7oqMDpnR0g/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy81/LzU5L0ludGVyaW9y/X29mX3RoZV9HcmFu/dF9NdXNldW1fb2Zf/Wm9vbG9neSxfTG9u/ZG9uLmpwZw',
+                    'Charles Dickens Museum': 'https://imgs.search.brave.com/SFRARNX52Qq36cnENjHuKDhu824zOtL8UZCNgctW0Pk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bG9uZG9uYW5kcGFy/dG5lcnMuY29tL2Fz/c2V0L2QxODA1MzUz/ZjhiOThkNDU0NjFm/ZWJhOTNkNzBjZWJj/LmpwZw',
+                    'Freud Museum': 'https://imgs.search.brave.com/ZxQzP72D3Wzv8iJdkDu3X8WACym83dk-gswG6lJiDU4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTI0/MzQ0MjQzNS9waG90/by9sb25kb24tZW5n/bGFuZC1hLXZpZXct/b2YtZnJldWQtbXVz/ZXVtLWxvbmRvbi13/aGVyZS1wc3ljaG9h/bmFseXN0LXNpZ211/bmQtZnJldWQtbGl2/ZWQtd2l0aC1oaXMu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PUt4WGlCYzJhOGEz/cmE2RkNMQ2Q4NVBS/ZUNzN09OUGtZeEdt/T2xPWnp4ZHc9',
+                    'Sherlock Holmes Museum': 'https://imgs.search.brave.com/ZHAwehVw57oTBQR-p0cIygyVvIU7dAQLF95E28vIzDE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNTIx/MTYxODI4L3Bob3Rv/L2Rpc3BsYXktaW4v/dGhlLXNoZXJsb2Nr/LWhvbG1lcy1tdXNl/dW0uanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPVMzZTQtX0dF/NnJ6dExHTmRJbnFU/ZlBja3A5MmYxd1FE/M2xKN29MczNfQjA9',
+                    'Royal Observatory Greenwich': 'https://imgs.search.brave.com/vefRkPbyAHxXggfqrtP7L713UYlu3zHPvCrzL62jlZs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vbG9uZG9u/bXltaW5kLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyMi8w/My9Sb3lhbC1HcmVl/bndpY2gtT2JzZXJ2/YXRvcnktR3JlYXQt/RXF1YXRvcmlhbC1U/ZWxlc2NvcGUtTWFy/aW8tU2ElQ0MlODFu/Y2hlei1QcmFkYS12/aWEtRmxpY2tyLmpw/ZWc_c3NsPTE',
+                    'Cutty Sark': 'https://imgs.search.brave.com/Sx609XoKB0QcOikZ4vmTD5xhaHhMvPv9cwmyP5UZghE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9waG90/b21vcnNlbHMuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDEz/LzA3L2ltZ3A1MjY5/LmpwZz93PTE5ODAm/aD0xMzE1',
+                    'Queen\'s House': 'https://imgs.search.brave.com/bOvNg7TziwjBJGjGfkr1xzOcQG1vVJetekK2kIBsZGk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cm1nLmNvLnVrL3Np/dGVzL2RlZmF1bHQv/ZmlsZXMvc3R5bGVz/L2xhcmdlX25vX2Fs/dC9wdWJsaWMvMjAy/My0wNS9UMjkzMS0w/MTIuanBnP2l0b2s9/Y1dFWkpUY1M',
+                    'Museum of London Docklands': 'https://imgs.search.brave.com/ZQPs8MXuTZ0x9hUjoPi1Qzd2HkSJ3WO9XRH34WRFf1A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vbGl2aW5n/bG9uZG9uaGlzdG9y/eS5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjIvMTIvQ29t/cHJlc3NfMjAyMjEy/MTRfMTIwOTEwXzA5/OTMuanBnP3Jlc2l6/ZT04MDAsNjAwJnNz/bD0x',
+                    'Arsenal Football Club Museum': 'https://imgs.search.brave.com/U0rjHtj3Sw3RqInvm01bTkXi6CVipycFomolU_nryt8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Z29sZGVudG91cnMu/Y29tL3NpdGVpbWcv/cHJvZHVjdHMvMTIz/OTYxLmpwZw',
+                    'Bank of England Museum': 'https://imgs.search.brave.com/DVacDXnvy8FbwMmpD9yHyc90qK-V9zxZPM7ij29plno/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YmFua29mZW5nbGFu/ZC5jby51ay8tL21l/ZGlhL2JvZS9pbWFn/ZXMvbXVzZXVtL2Js/b2cvYmVnaW5uaW5n/LXRoZS1leGhpYml0/aW9uL2V4aGliaXRp/b24uanBnP2g9OTIw/Jmlhcj0wJnc9MTM3/OSZoYXNoPTU3MDQw/NTczQkIyMzUzQzY1/Qjg5QTY2RTU5RjdE/NTQz',
+                    'Museum of Richmond': 'https://imgs.search.brave.com/BWkHBTb_uVL22Q41ZrANTYenosXLwaEol6ORrW656js/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMubG9uZG9uaXN0/LmNvbS91cGxvYWRz/LzIwMjQvMDUvaTg3/NS9yaWNobW9uZC1t/dXNldW0uanBn',
+                    'Ham House and Garden': 'https://imgs.search.brave.com/2Qs3T0M56TqThZGlYbUjWGDL0AORvmxcjPv6LEqEAwg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ldS1h/c3NldHMuc2ltcGxl/dmlldy1ldXJvcGUu/Y29tL3Zpc2l0cmlj/aG1vbmQvaW1hZ2Vy/ZXNpemVyLz9pbWFn/ZT0vZG1zaW1ncy9I/YW1fSG91c2VfYW5k/X0dhcmRlbnNfMTQ4/MDgxNDcyMS5qcGcm/YWN0aW9uPVByb2R1/Y3REZXRhaWxJbWFn/ZQ',
+                    'World Rugby Museum': 'https://imgs.search.brave.com/1BUSL4sSmfrI0jTwke-W-feAl3Gb8laZxb8MHTAuv-U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Z29sZGVudG91cnMu/Y29tL3NpdGVpbWcv/cHJvZHVjdHMvMTI1/MTI5LmpwZw',
+                    'Bruce Castle Museum': 'https://imgs.search.brave.com/Ptc5BO2H6ZZZfjYLsj73csr3nNE3lMEdRbuk_DCirFU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy9i/L2JkL0JydWNlX0Nh/c3RsZV9lYXN0X3Np/ZGUuSlBH',
+                    'Valence House Museum': 'https://imgs.search.brave.com/ymmnxPyvYpey-oG9AgrlA2OkCijstlflPt2fuaiSMtA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS1jZG4udHJpcGFk/dmlzb3IuY29tL21l/ZGlhL3Bob3RvLW8v/MTMvMjIvZGEvMzkv/dmFsZW5jZS1ob3Vz/ZS1tdXNldW0uanBn',
+                    'Headstone Manor & Museum': 'https://imgs.search.brave.com/v01ol0qPAD9i2YZUQQXhzSyo_INV5wpIJaRigS0Cqj4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9idXR0/cmVzcy5uZXQvc2l0/ZXMvZGVmYXVsdC9m/aWxlcy9zdHlsZXMv/dHdvX2NvbHVtbl9p/bWFnZS9wdWJsaWMv/MjAyMi0wOS9IZWFk/c3RvbmUlMjBNYW5v/ciUyMCg5KS5qcGc_/aXRvaz05UGpWTmxH/Rw',
+                    'Museum of Croydon': 'https://imgs.search.brave.com/4yTU78fWi6LuSaHZp2wdjKXfqxsVdIC_MKgCD43IjFU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bG9uZG9uYW5kcGFy/dG5lcnMuY29tL2Fz/c2V0L211c2V1bS1v/Zi1jcm95ZG9uX211/c2V1bS1vZi1jcm95/ZG9uLXBob3RvLWJ5/LXRpbS1zb2FyLWlt/YWdlLWNvdXJ0ZXN5/Ly1vZi1mYXRfZjhi/MWQzMzA2MTMxYzUz/Y2JhMzE4Mzc3MGU2/N2RhMy5qcGc',
+                    'Bethlem Museum of the Mind': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Bethlem_Museum_of_the_Mind_%2816818918262%29.jpg/1920px-Bethlem_Museum_of_the_Mind_%2816818918262%29.jpg',
+                    'Wandsworth Museum': 'https://donttouchthedinosaurs.wordpress.com/wp-content/uploads/2013/08/childhood.jpg',
+                    'The Fan Museum': 'https://imgs.search.brave.com/xP49fUW8JppJD6cmIEItwP65qtI1_6Z-LsvZvKtLNrw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aGVj/dWx0dXJlbWFwLmNv/bS93cC1jb250ZW50/L3VwbG9hZHMvMjAx/NC8wNy9GYW4tTXVz/ZXVtLUdyZWVud2lj/aC1Mb25kb24tNjYw/eDQ0MC5qcGc',
+                    'Fashion and Textile Museum': 'https://imgs.search.brave.com/eIbTFUCUaP5B_C4rlriIizsUskROqRh1hObDEwCicG0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aW1lb3V0LmNv/bS9pbWFnZXMvMTA2/MjA3MDE0Lzc1MC80/MjIvaW1hZ2UuanBn'
+                };
+                
+                // Get the interior image URL for this specific museum
+                const interiorUrl = interiorImageUrls[museum.name] || 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&h=400&fit=crop';
+                
+                interiorImage.src = interiorUrl;
+                interiorImage.style.display = 'block';
+                console.log(`Loaded interior image for ${museum.name}:`, interiorUrl);
+            }
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Image Modal Functions
+        function openImageModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            modalImage.src = imageSrc;
+            modalCaption.textContent = caption;
+            modal.style.display = 'block';
+            
+            // Prevent body scroll when modal is open
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            
+            // Restore body scroll
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+        
+        // Load museum details when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, checking for museum data...');
+            
+            // Wait for script.js to load and enhance museums data
+            if (typeof enhancedMuseums !== 'undefined') {
+                console.log('enhancedMuseums found:', enhancedMuseums.length, 'museums');
+                loadMuseumDetails();
+            } else if (typeof museums !== 'undefined') {
+                console.log('museums found:', museums.length, 'museums');
+                loadMuseumDetails();
+            } else {
+                console.log('No museum data found, waiting...');
+                // Wait a bit more for script.js to load
+                setTimeout(() => {
+                    if (typeof enhancedMuseums !== 'undefined') {
+                        console.log('enhancedMuseums found after delay');
+                        loadMuseumDetails();
+                    } else if (typeof museums !== 'undefined') {
+                        console.log('museums found after delay');
+                        loadMuseumDetails();
+                    } else {
+                        console.error('Still no museum data found');
+                        alert('Error: Museum data not loaded. Please refresh the page.');
+                    }
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
